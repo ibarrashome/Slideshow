@@ -6,6 +6,9 @@ on:
       - "*.jpg"
       - "*.jpeg"
       - "*.png"
+      - "*.JPG"
+      - "*.JPEG"
+      - "*.PNG"
       - ".github/workflows/generate-images-json.yml"
   workflow_dispatch:
 
@@ -21,7 +24,7 @@ jobs:
         run: |
           echo "[" > images.json
           first=true
-          for file in *.jpg *.jpeg *.png; do
+          for file in *.jpg *.jpeg *.png *.JPG *.JPEG *.PNG; do
             [ -e "$file" ] || continue
             if [ "$first" = true ]; then
               first=false
